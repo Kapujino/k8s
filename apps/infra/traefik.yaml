@@ -45,7 +45,7 @@ spec:
           spec:
             type: LoadBalancer
           annotations:
-            metallb.universe.tf/loadBalancerIPs: "192.168.1.210"
+            metallb.io/loadBalancerIPs: "192.168.1.210"
             prometheus.io/scrape: "true"
             prometheus.io/path: "/metrics"
             prometheus.io/port: "9100"
