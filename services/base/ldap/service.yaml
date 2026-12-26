@@ -28,7 +28,7 @@ spec:
   type: ClusterIP
   ports:
     - name: ldap-web
-      port: 443
+      port: 8080
       protocol: TCP
       targetPort: ldap-web
   sessionAffinity: None

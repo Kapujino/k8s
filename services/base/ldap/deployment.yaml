@@ -6,11 +6,19 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ldap
+  labels:
+    app: ldap
 spec:
   replicas: 1
+  selector:
+    matchLabels:
+      app: ldap
   strategy:
     type: Recreate
   template:
+    metadata:
+      labels:
+        app: ldap
     spec:
       enableServiceLinks: false
       containers:
@@ -61,22 +69,46 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ldap-web
+  labels:
+    app: ldap-web
 spec:
   replicas: 1
+  selector:
+    matchLabels:
+      app: ldap-web
   strategy:
     type: Recreate
   template:
+    metadata:
+      labels:
+        app: ldap-web
     spec:
       containers:
         - name: ldap-web
-          image: osixia/phpldapadmin:0.9.0
+          image: phpldapadmin/phpldapadmin:2.3.11
           ports:
-          - containerPort: 443
+          - containerPort: 8080
             name: ldap-web
             protocol: TCP
           envFrom:
             - configMapRef:
                 name: ldap-web-env
+          livenessProbe:
+            httpGet:
+              path: /
+              port: ldap-web
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            httpGet:
+              path: /
+              port: ldap-web
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
