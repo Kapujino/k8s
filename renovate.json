@@ -16,6 +16,9 @@
   "kustomize": {
     "managerFilePatterns": ["**/kustomization.yaml"]
   },
+  "argocd": {
+    "managerFilePatterns": ["/^apps\\/(infra|services)\\/.+\\.ya?ml$/"]
+  },
   "packageRules": [
     {
       "matchDatasources": ["docker"],
@@ -88,18 +91,6 @@
         "github\\.com/(?<depName>[\\w-]+/[\\w-]+)/[^\\s?]+\\?ref=(?<currentValue>[\\w.\\-]+)"
       ],
       "datasourceTemplate": "github-tags"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": [
-        "/(^|/)apps\\/infra\\/traefik\\.ya?ml$/"
-      ],
-      "matchStrings": [
-        "chart: traefik\\s*\\n\\s*targetRevision:\\s*\"(?<currentValue>[\\w.\\-]+)\""
-      ],
-      "depNameTemplate": "traefik",
-      "datasourceTemplate": "helm",
-      "registryUrlTemplate": "https://traefik.github.io/charts"
     }
   ]
 }
