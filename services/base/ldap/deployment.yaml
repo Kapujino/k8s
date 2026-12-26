@@ -15,22 +15,21 @@ spec:
       enableServiceLinks: false
       containers:
         - name: ldap
-          image: osixia/openldap:1.5.0
+          image: osixia/openldap:2.6.15
           ports:
-          - containerPort: 389
+          - containerPort: 3890
             name: ldap
-            protocol: TCP
-          - containerPort: 636
-            name: ldap-tls
             protocol: TCP
           envFrom:
             - configMapRef:
                 name: ldap-env
           volumeMounts:
-          - mountPath: /etc/ldap/slapd.d/
+          - mountPath: /etc/openldap/slapd.d
             name: ldap-volume
-          - mountPath: /var/lib/ldap
+          - mountPath: /var/lib/openldap/openldap-data
             name: ldap-db-volume
+          - mountPath: /var/lib/openldap/openldap-backups
+            name: ldap-backup-volume
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -45,12 +44,17 @@ spec:
       - name: ldap-volume
         nfs:
           server: 192.168.1.10
-          path: /mnt/volumes/nfs/ldap/ldap/
+          path: /mnt/volumes/nfs/ldap/v2/conf/
           readOnly: false
       - name: ldap-db-volume
         nfs:
           server: 192.168.1.10
-          path: /mnt/volumes/nfs/ldap/db/
+          path: /mnt/volumes/nfs/ldap/v2/data/
+          readOnly: false
+      - name: ldap-backup-volume
+        nfs:
+          server: 192.168.1.10
+          path: /mnt/volumes/nfs/ldap/v2/backups/
           readOnly: false
 ---
 apiVersion: apps/v1

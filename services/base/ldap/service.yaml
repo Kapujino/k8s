@@ -14,10 +14,6 @@ spec:
       port: 389
       protocol: TCP
       targetPort: ldap
-    - name: ldap-tls
-      port: 636
-      protocol: TCP
-      targetPort: ldap-tls
   sessionAffinity: None
 ---
 apiVersion: v1
