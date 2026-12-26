@@ -85,7 +85,7 @@ spec:
     spec:
       containers:
         - name: ldap-web
-          image: phpldapadmin/phpldapadmin:2.3.11
+          image: phpldapadmin/phpldapadmin:2.3.13
           ports:
           - containerPort: 8080
             name: ldap-web
